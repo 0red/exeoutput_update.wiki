@@ -6,13 +6,16 @@ To create update php/js application in exeoutput You can try my scripts.
 # enc_file.php 
 **this file canNOT be update via script later !!!**
 
-Setting update file AES password
+
+## Settings
+ 
+**update file AES password**
 `$pass_buduj_plik='password'  `
 
 You can change the zone
 `$defaultTimeZone='Europe/Warsaw' `
 
-Setting the local PC directory
+**Setting the local PC directory**
  `$up_dir='C:\Users\<username>\AppData\Local\ExeOutput\UserApplication\{APP GUID}'."\\";` 
 
 
@@ -24,7 +27,7 @@ i.e.
 
 update file will be stored as dane5.txt in that directory
 
-Files to include in the update have to be put:
+F**iles to include in the update** have to be put:
 `function buduj_plik($small=0) {`
  `global $up_dir,$pass_buduj_plik;`
  `$ar=array(`
@@ -39,6 +42,11 @@ Files to include in the update have to be put:
 
 could be any file - except enc_file.php !!! (from practice)
 
+Initial PHP file to open after upgrade
+ `$w=array('files'=>$w,'ts'=>$t,'main'=>"pmo.php");`   **// put  HERE the YOUR INITIAL PAGE**
+
+
+
 proxy settings:
 `function update_server($proxy='',$possible_proxy=1) {`
 
@@ -47,11 +55,16 @@ proxy settings:
 `$possible proxy` - see    `if ($possible_proxy && preg_match('/^10\\./',$ip)) $options['http']['proxy']='proxy.default.in.case.pc.is.in.net10.10:8080';`
      
 
+## Usage
 
-after setting You can "compile" update using: `php enc_file.php build_file`
+after setting You can "**compile**" update using: `php enc_file.php build_file`
 
-then copy to the server: `php enc_file.php update_server`
+then **copy **to the server: `php enc_file.php update_server`
 
 help: `php enc_file.php help`
 
 erase local update copy: `php enc_file.php delete_file`
+
+# exeoutput.php
+File to be set as initial page in EXEOutput
+ 
