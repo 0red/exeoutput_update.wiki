@@ -45,6 +45,8 @@ could be any file - except enc_file.php !!! (from practice)
 Initial PHP file to open after upgrade
  `$w=array('files'=>$w,'ts'=>$t,'main'=>"pmo.php");`   **// put  HERE the YOUR INITIAL PAGE**
 
+Url for page Upload (could be same as for `jr_check_update()`)
+       ` $url = 'https://www.<server>.com/pmo.php?upp';`
 
 
 proxy settings:
@@ -70,7 +72,7 @@ erase local update copy: `php enc_file.php delete_file`
 File to be set as initial page in EXEOutput
  
 
-#to trigger update 
+# to trigger update 
 from Your js file main onLoad execute function
 `jr_check_update(url,file_wynik,show_noupdate_info=true) `
 
@@ -83,5 +85,9 @@ i.e.
 }` 
 
 
-#server pmo.php file
+# server pmo.php file
+file to be copied to the server 
+
+## .htaccess
+file to be copied to the server 
 
