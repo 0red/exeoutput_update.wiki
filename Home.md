@@ -78,9 +78,10 @@ i.e.
 
 `window.addEventListener("load", after_load);`
 
-`function after_load() {`
-  `delay(2000).then((x)=>{jr_check_update();});`
-`}` 
+`function after_load() {
+  delay(2000).then((x)=>{jr_check_update();});
+}` 
 
 
-#server pmo.file
+#server pmo.php file
+
