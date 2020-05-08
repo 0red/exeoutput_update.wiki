@@ -4,7 +4,7 @@ Hi
 To create update php/js application in exeoutput You can try my scripts.
 
 # enc_file.php 
-this file canNOT be update via script later !!!
+**this file canNOT be update via script later !!!**
 
 Setting update file AES password
 `$pass_buduj_plik='password'  `
@@ -17,5 +17,41 @@ Setting the local PC directory
 
 
 i.e.
-` $up_dir='C:\Users\<username>\AppData\Local\ExeOutput\UserApplication\{3AE5192C-F8CC-477F-B0E0-73D6D84D5BF2}'."\\"; // for windows cmd`
+
+`$up_dir='C:\Users\<username>\AppData\Local\ExeOutput\UserApplication\{3AE5192C-F8CC-477F-B0E0-73D6D84D5BF2}'."\\"; // for windows cmd`
+
  `$up_dir="/mnt/c/Users/<username>/AppData/Local/ExeOutput/UserApplication/{3AE5192C-F8CC-477F-B0E0-73D6D84D5BF2}/"; // for windoes subsystem for Linux (WSL)`
+
+update file will be stored as dane5.txt in that directory
+
+Files to include in the update have to be put:
+`function buduj_plik($small=0) {`
+ `global $up_dir,$pass_buduj_plik;`
+ `$ar=array(`
+  `"dane.js",`
+  `"pmo.php",`
+  `"jr.js",`
+  `"ipm.js",`
+  `"jr.css",`
+  `"jquery/leaflet.css",`
+  `"jquery/leaflet-src.js",`
+  `"jquery/jquery-3.4.1.min.js",`
+
+could be any file - except enc_file.php !!! (from practice)
+
+proxy settings:
+`function update_server($proxy='',$possible_proxy=1) {`
+
+`$proxy` - set the proxy manually
+
+`$possible proxy` - see    `if ($possible_proxy && preg_match('/^10\\./',$ip)) $options['http']['proxy']='proxy.default.in.case.pc.is.in.net10.10:8080';`
+     
+
+
+after setting You can "compile" update using: `php enc_file.php build_file`
+
+then copy to the server: `php enc_file.php update_server`
+
+help: `php enc_file.php help`
+
+erase local update copy: `php enc_file.php delete_file`
