@@ -56,6 +56,7 @@ proxy settings:
      
 
 ## Usage
+after setting You can "**compile**" initial app using: `php enc_file.php build_file1` --> file $up_dir/dane.2.txt **HAVE TO BE INCLUDED in Your EXE. file**
 
 after setting You can "**compile**" update using: `php enc_file.php build_file`
 
@@ -65,6 +66,21 @@ help: `php enc_file.php help`
 
 erase local update copy: `php enc_file.php delete_file`
 
-# exeoutput.php
+# exe_update.js
 File to be set as initial page in EXEOutput
  
+
+#to trigger update 
+from Your js file main onLoad execute function
+`jr_check_update(url,file_wynik,show_noupdate_info=true) `
+
+i.e.
+
+`window.addEventListener("load", after_load);`
+
+`function after_load() {`
+  `delay(2000).then((x)=>{jr_check_update();});`
+`}` 
+
+
+#server pmo.file
