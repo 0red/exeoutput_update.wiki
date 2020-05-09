@@ -18,7 +18,7 @@ You can change the zone
 **Setting the local PC directory**
  `$up_dir='C:\Users\<username>\AppData\Local\ExeOutput\UserApplication\{APP GUID}'."\\";` 
 
-{APP GUID} - ExeOutput, Application Output, Output Settings --> Application GUID
+{APP GUID} - ExeOutput --> Application Output --> Output Settings --> Application GUID
 
 
 i.e. 
@@ -93,3 +93,5 @@ file to be copied to the server
 ## .htaccess
 file to be copied to the server 
 
+
+# FIRST
