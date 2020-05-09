@@ -18,8 +18,10 @@ You can change the zone
 **Setting the local PC directory**
  `$up_dir='C:\Users\<username>\AppData\Local\ExeOutput\UserApplication\{APP GUID}'."\\";` 
 
+{APP GUID} - ExeOutput, Application Output, Output Settings --> Application GUID
 
-i.e.
+
+i.e. 
 
 `$up_dir='C:\Users\<username>\AppData\Local\ExeOutput\UserApplication\{3AE5192C-F8CC-477F-B0E0-73D6D84D5BF2}'."\\"; // for windows cmd`
 
