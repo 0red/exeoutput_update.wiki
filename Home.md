@@ -93,5 +93,4 @@ file to be copied to the server
 ## .htaccess
 file to be copied to the server 
 
-
-# FIRST
+# check demo app text.exop
