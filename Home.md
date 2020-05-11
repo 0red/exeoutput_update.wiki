@@ -1,4 +1,7 @@
-Welcome to the exeoutput_update wiki!
+# check demo app text.exop
+
+# Welcome to my exeoutput_update script wiki!
+
 
 Hi 
 To create update php/js application in exeoutput You can try my scripts.
@@ -90,7 +93,19 @@ i.e.
 # server pmo.php file
 file to be copied to the server 
 
+in case `check_user()` returns true - any update for the user will be deleted
+
 ## .htaccess
 file to be copied to the server 
 
-# check demo app text.exop
+
+# some ExeOutput tips:
+you can use the following to manage Your app
+
+reload  - execute PHP `main.php`
+
+check update - execute JavaScript `jr_check_update()` or `jr_check_update("<url>")`
+
+run without updates `exe_start.php?noupdate=1` - after restart updates will be applied
+
+delete updates exe_`start.php?noupdate=2` - __use this in case of something not working__
