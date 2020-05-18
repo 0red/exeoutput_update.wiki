@@ -6,7 +6,7 @@
 Hi 
 To create update php/js application in exeoutput You can try my scripts.
 
-# enc_file.php 
+# enc_data.php 
 **this file canNOT be update via script later !!!**
 
 
