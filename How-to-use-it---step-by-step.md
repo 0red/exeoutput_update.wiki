@@ -23,6 +23,10 @@ You can use some $_POST variabes i.e.
 * $_POST['t'] - actual update file (ts)
 
 which also be saved in the pmo. log file (accesible via i.e. pmo.php?s=1)
+
+** please be aware of CORS ** [https://enable-cors.org/server.html](https://enable-cors.org/server.html)
+
+
 ***
 # Prepare update file
 
