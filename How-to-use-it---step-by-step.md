@@ -18,27 +18,28 @@
 # prepare exe
 
 1. Open ExeOutput and create NEW Project i.e `test.exop` in the `project` directory
-![image](https://user-images.githubusercontent.com/11916804/98686599-0a85a100-2369-11eb-9a32-d7e3f550d3f5.png)
 
-1. set exe_start.php as the `index page`
-![image](https://user-images.githubusercontent.com/11916804/98686835-546e8700-2369-11eb-93e9-53c2c02e77d5.png)
+    ![image](https://user-images.githubusercontent.com/11916804/98686599-0a85a100-2369-11eb-9a32-d7e3f550d3f5.png)
 
-1. add the following files to the `test.exop` :
+2. set exe_start.php as the `index page`
 
-* dane.2.txt
-* enc_data.php
-* exe_start.php
+    ![image](https://user-images.githubusercontent.com/11916804/98686835-546e8700-2369-11eb-93e9-53c2c02e77d5.png)
+
+3. add the following files (as the requested minimum) to the `test.exop` :
+
+    * dane.2.txt
+    * enc_data.php
+    * exe_start.php
  
-![image](https://user-images.githubusercontent.com/11916804/98683778-baf1a600-2365-11eb-9482-3e03e1957b39.png)
+    ![image](https://user-images.githubusercontent.com/11916804/98683778-baf1a600-2365-11eb-9482-3e03e1957b39.png)
 
-3. set the main
-1. Build the Project
-1. Check if it's working
-* the application should initially starting with the minimum version
-* look and find the update
-* download update and restart
-* now should be the final version
-5. Enjoy the application
+4. Build the Project
+5. Check if it's working
+    * the application should initially starting with the minimum version
+    * look and find the update
+    * download update and restart
+    * now should be the final version
+6. Enjoy the application
 
 
 ##  Changes to be done to the production version
