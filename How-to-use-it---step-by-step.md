@@ -12,7 +12,27 @@
 
 1. Create directory for the `project`
 1. copy files from `exeoutput/` to this `project` directory
-1. edit the `enc_data.php`
+1. edit `enc_data.php`:282 function **buduj_plik()** (sorry for my Polish --> in English **build_a_file**) 
+1. edit `enc_data.php`:266 for changing the encryption password `$pass_buduj_plik="my_new_pass";` <-- enter new password
+1. edit `enc_data.php`:449 for server url location `$url = 'https://<server>/exeoutput_updater/pmo.php?upp';`
+
+add here all Your files which You would like to update. For the demo below are requested files
+
+```
+$ar=array(
+ # mandatory files for demo with toast
+  "jquery.toast.css",
+  "jquery.toast.js",
+  "update.php",
+  "main.php",
+  "exe_update.js"
+ );
+```
+4. open console (i.e. <WIN> then cmd<ENTER>)
+1. go to the proper `project` directory (`cd <dirs>/project`)
+1. execute `php.exe enc_data.php build_file1` (in case php.exe is not in path use proper i.e. `"c:\Program Files\PHP\php.exe"` instead of `php.exe`
+1. in Your directory should `dane.2.txt` appears.
+1. now You have Your initial version. Files from this file will override the ones inside ExeOutput `test.exe` !!
 
 ***
 # prepare exe
@@ -54,3 +74,29 @@ Application Settings --> Components --> Rendering Enginde --> Developer Tools OF
     * Php Settings->Debugging-->Store requests and errors to log files --> I put it **OFF** in my production 
     * Php Settings->Debugging-->Enable PHP  error logging --> I personally kept it **ON** to have ability to track claims/bugs
     * Php Settings->Debugging-->Display PHP  error messaging at runtime--> I personally kept it **ON** to have ability to track claims/bugs
+
+
+***
+# create the update
+
+1. open console (i.e. <WIN> then cmd<ENTER>)
+1. go to the proper `project` directory (`cd <dirs>/project`)
+1. execute `php.exe enc_data.php build_file` (in case php.exe is not in path use proper i.e. `"c:\Program Files\PHP\php.exe"` instead of `php.exe`)
+1. see it data.5.txt exists and "is newly" created
+1. execute `php.exe enc_data.php update_server`
+1. in case You are in the network 10.x.x.x use build_file1 instead build_file or comment line 467 (see below for proxy)
+
+## quicker 
+1. open console (i.e. <WIN> then cmd<ENTER>)
+1. go to the proper `project` directory (`cd <dirs>/project`)
+1. execute `php.exe enc_data.php do_all` (in case php.exe is not in path use proper i.e. `"c:\Program Files\PHP\php.exe"` instead of `php.exe`)
+
+## some enc_data.php tips 
+1. use `php.exe enc_data.php help` for showing help
+1. in case of using proxy please update `enc_data.php` proxy settings change line 467 according to Your proxy settings
+
+```
+if ($possible_proxy && preg_match('/^10\\./',$ip)) $options['http']['proxy']='proxy.default.in.case.pc.is.in.net10.x.x.x:8080';
+``` 
+    **the app checking default if I'm in the network 10.x.x.x** --> if Yes add the proxy settings - put Yours
+3. You can force not to use proxy using `php.exe enc_data.php build_file1` instead `php.exe enc_data.php build_file` (not working with `php.exe enc_data.php do_all` by default)
