@@ -6,7 +6,23 @@
 1. copy `server/htaccess` to the `exeoutput_updater/.htaccess`
 1. check the ownership for the files and dir. (i.e.`chown www-data:www-data . .. .htaccess pmo.php`)
 1. check if it's working - type in Web Browser something like: `http://<server>/<dir>/exeoutput_updater/php.php`
+1. You can ban/allow users by updating pmo.php: check_user() function
+```
+function check_user() {
+	//if ($_POST && in_array($_POST['d'],array("HOME","WORK"))) return false;   // You can limit the access to You application here
+	return false; // update allowed
+	return true; //no update allowed
+}
+```
+You can use some $_POST variabes i.e.
+* $_POST['o'] - operation u-pdate, v-erify
+* $_POST['u'] - PC user login name
+* $_POST['d'] - domain/workgroup
+* $_POST['v'] - exe app version
+* $_POST['c'] - cpu id
+* $_POST['t'] - actual update file (ts)
 
+which also be saved in the pmo. log file (accesible via i.e. pmo.php?s=1)
 ***
 # Prepare update file
 
@@ -44,6 +60,11 @@ $ar=array(
   "exe_update.js"
  );
 ```
+
+**Please remember that script now canNOT create directories.** 
+
+So if You need to use subdirs minumum of file in each directories You want to use should be added into ExeOutput test.exop to create the virtual files system with such directory. If such subdir exists You can overwrite or add new files in such subdir, if not - files will not be created, so update will not work.
+
 8. open console (i.e. WIN-key then `cmd`+ENTER)
 1. go to the proper `project` directory (`cd <dirs>/project`)
 1. execute `php.exe enc_data.php build_file1` (in case php.exe is not in path use proper i.e. `"c:\Program Files\PHP\php.exe"` instead of `php.exe`
@@ -118,3 +139,4 @@ Application Settings --> Components --> Rendering Enginde --> Developer Tools OF
 
 3. You can force not to use proxy using `php.exe enc_data.php build_file1` instead `php.exe enc_data.php build_file` (not working with `php.exe enc_data.php do_all` by default)
 4. Some tips are added in [Issue 2](https://github.com/0red/exeoutput_update/issues/2)
+1. See also main [Wiki](https://github.com/0red/exeoutput_update/wiki) 
