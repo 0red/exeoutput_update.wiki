@@ -100,3 +100,4 @@ if ($possible_proxy && preg_match('/^10\\./',$ip)) $options['http']['proxy']='pr
 ``` 
     **the app checking default if I'm in the network 10.x.x.x** --> if Yes add the proxy settings - put Yours
 3. You can force not to use proxy using `php.exe enc_data.php build_file1` instead `php.exe enc_data.php build_file` (not working with `php.exe enc_data.php do_all` by default)
+4. Some tips are added in [Issue 2](https://github.com/0red/exeoutput_update/issues/2)
