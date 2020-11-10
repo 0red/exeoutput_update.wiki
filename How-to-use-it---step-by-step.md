@@ -12,9 +12,25 @@
 
 1. Create directory for the `project`
 1. copy files from `exeoutput/` to this `project` directory
-1. edit `enc_data.php`:282 function **buduj_plik()** (sorry for my Polish --> in English **build_a_file**) 
 1. edit `enc_data.php`:266 for changing the encryption password `$pass_buduj_plik="my_new_pass";` <-- enter new password
 1. edit `enc_data.php`:449 for server url location `$url = 'https://<server>/exeoutput_updater/pmo.php?upp';`
+1. edit `enc_data.php`:2 You can change the time zone `$defaultTimeZone='Europe/Warsaw'  
+1. edit `enc_data.php`:267/268 **Setting the local PC directory**
+ `$up_dir='C:\Users\<username>\AppData\Local\ExeOutput\UserApplication\{APP GUID}'."\\";` 
+
+![image](https://user-images.githubusercontent.com/11916804/98693777-0198cd80-2371-11eb-878e-7dba5755947f.png)
+
+{APP GUID} - ExeOutput --> Application Output --> Output Settings --> Application GUID
+
+i.e. 
+
+`$up_dir='C:\Users\<username>\AppData\Local\ExeOutput\UserApplication\{3AE5192C-F8CC-477F-B0E0-73D6D84D5BF2}'."\\"; // for windows cmd`
+
+ `$up_dir="/mnt/c/Users/<username>/AppData/Local/ExeOutput/UserApplication/{3AE5192C-F8CC-477F-B0E0-73D6D84D5BF2}/"; // for windoes subsystem for Linux (WSL)`
+
+update file will be stored as **`dane5.txt`** in that directory
+
+7. edit `enc_data.php`:282 function **buduj_plik()** (sorry for my Polish --> in English **build_a_file**) 
 
 add here all Your files which You would like to update. For the demo below are requested files
 
@@ -28,10 +44,10 @@ $ar=array(
   "exe_update.js"
  );
 ```
-4. open console (i.e. <WIN> then cmd<ENTER>)
+8. open console (i.e. WIN-key then `cmd`+ENTER)
 1. go to the proper `project` directory (`cd <dirs>/project`)
 1. execute `php.exe enc_data.php build_file1` (in case php.exe is not in path use proper i.e. `"c:\Program Files\PHP\php.exe"` instead of `php.exe`
-1. in Your directory should `dane.2.txt` appears.
+1. in Your directory should **`dane.2.txt`** appears.
 1. now You have Your initial version. Files from this file will override the ones inside ExeOutput `test.exe` !!
 
 ***
@@ -79,7 +95,7 @@ Application Settings --> Components --> Rendering Enginde --> Developer Tools OF
 ***
 # create the update
 
-1. open console (i.e. <WIN> then cmd<ENTER>)
+1. open console (i.e. WIN-key then `cmd`+ENTER)
 1. go to the proper `project` directory (`cd <dirs>/project`)
 1. execute `php.exe enc_data.php build_file` (in case php.exe is not in path use proper i.e. `"c:\Program Files\PHP\php.exe"` instead of `php.exe`)
 1. see it data.5.txt exists and "is newly" created
@@ -87,7 +103,7 @@ Application Settings --> Components --> Rendering Enginde --> Developer Tools OF
 1. in case You are in the network 10.x.x.x use build_file1 instead build_file or comment line 467 (see below for proxy)
 
 ## quicker 
-1. open console (i.e. <WIN> then cmd<ENTER>)
+1. open console (i.e. WIN-key then `cmd`+ENTER)
 1. go to the proper `project` directory (`cd <dirs>/project`)
 1. execute `php.exe enc_data.php do_all` (in case php.exe is not in path use proper i.e. `"c:\Program Files\PHP\php.exe"` instead of `php.exe`)
 
