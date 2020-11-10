@@ -24,7 +24,9 @@ You can use some $_POST variabes i.e.
 
 which also be saved in the pmo. log file (accesible via i.e. pmo.php?s=1)
 
-** please be aware of CORS ** [https://enable-cors.org/server.html](https://enable-cors.org/server.html)
+In case it return `true` on the system all update files will be deleted and application will be close, so You can do some access control here !!!
+
+ **please be aware of CORS  [https://enable-cors.org/server.html](https://enable-cors.org/server.html)**
 
 
 ***
@@ -32,7 +34,7 @@ which also be saved in the pmo. log file (accesible via i.e. pmo.php?s=1)
 
 1. Create directory for the `project`
 1. copy files from `exeoutput/` to this `project` directory
-1. edit `enc_data.php`:266 for changing the encryption password `$pass_buduj_plik="my_new_pass";` <-- enter new password
+1. edit `enc_data.php`:266 for changing the encryption password `$pass_buduj_plik="my_new_pass";` <-- enter new password here.  Server has no knowledge of unencrypted version of Your software. 
 1. edit `enc_data.php`:449 for server url location `$url = 'https://<server>/exeoutput_updater/pmo.php?upp';`
 1. edit `enc_data.php`:2 You can change the time zone `$defaultTimeZone='Europe/Warsaw'  
 1. edit `enc_data.php`:267/268 **Setting the local PC directory**
@@ -132,7 +134,9 @@ Application Settings --> Components --> Rendering Enginde --> Developer Tools OF
 1. go to the proper `project` directory (`cd <dirs>/project`)
 1. execute `php.exe enc_data.php do_all` (in case php.exe is not in path use proper i.e. `"c:\Program Files\PHP\php.exe"` instead of `php.exe`)
 
-## some enc_data.php tips 
+***
+
+# some enc_data.php tips 
 1. use `php.exe enc_data.php help` for showing help
 1. in case of using proxy please update `enc_data.php` proxy settings change line 467 according to Your proxy settings
 
@@ -144,3 +148,6 @@ Application Settings --> Components --> Rendering Enginde --> Developer Tools OF
 3. You can force not to use proxy using `php.exe enc_data.php build_file1` instead `php.exe enc_data.php build_file` (not working with `php.exe enc_data.php do_all` by default)
 4. Some tips are added in [Issue 2](https://github.com/0red/exeoutput_update/issues/2)
 1. See also main [Wiki](https://github.com/0red/exeoutput_update/wiki) 
+1. And the best - server has no knowledge of unencrypted version of Your software. You crypt it on Your PC, upload encryted to the server. User download it and it's unencrypt in the virtual ExeOutput space for the execution time only.
+
+I hope it will help to use.
