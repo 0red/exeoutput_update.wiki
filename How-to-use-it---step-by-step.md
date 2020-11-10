@@ -71,7 +71,8 @@ $ar=array(
 
 So if You need to use subdirs minumum of file in each directories You want to use should be added into ExeOutput test.exop to create the virtual files system with such directory. If such subdir exists You can overwrite or add new files in such subdir, if not - files will not be created, so update will not work.
 
-8. open console (i.e. WIN-key then `cmd`+ENTER)
+8. edit `enc_data.php`:313 `$w=array('files'=>$w,'ts'=>$t,'main'=>"main.php");`   // **put  HERE the YOUR INITIAL PAGE** 'main' => my main page is in 'main.php
+1. open console (i.e. WIN-key then `cmd`+ENTER)
 1. go to the proper `project` directory (`cd <dirs>/project`)
 1. execute `php.exe enc_data.php build_file1` (in case php.exe is not in path use proper i.e. `"c:\Program Files\PHP\php.exe"` instead of `php.exe`
 1. in Your directory should **`dane.2.txt`** appears.
@@ -96,13 +97,34 @@ So if You need to use subdirs minumum of file in each directories You want to us
  
     ![image](https://user-images.githubusercontent.com/11916804/98683778-baf1a600-2365-11eb-9482-3e03e1957b39.png)
 
-4. Build the Project
-5. Check if it's working
+4. Add menu
+* To add Menu in ExeOutput
+
+![image](https://user-images.githubusercontent.com/11916804/98719760-70395380-2390-11eb-922e-3e84b832df36.png)
+
+* Delete updates: `exe_start.php?noupdate=2`
+
+![image](https://user-images.githubusercontent.com/11916804/98720200-bd1d2a00-2390-11eb-9050-3c5a5850b14e.png)
+
+* Check for Updates: `jr_check_update('https://www.jr.pl/projects/exeoutput_updater/pmo.php')`
+
+![image](https://user-images.githubusercontent.com/11916804/98721407-0ec5b480-2391-11eb-9e80-078483c374d6.png)
+
+* Start without updates (sometimes fails): `exe_start.php?noupdate=1`
+
+![image](https://user-images.githubusercontent.com/11916804/98721939-446a9d80-2391-11eb-805b-20a0d2674605.png)
+
+* To Reload (F5) use normal ExeOutput menu  `Navigate` then `Home` or `main.php` (in my example)
+
+![image](https://user-images.githubusercontent.com/11916804/98722606-8d225680-2391-11eb-9d9b-f09d9cfb24a9.png)
+
+5. Build the Project
+6. Check if it's working
     * the application should initially starting with the minimum version
     * look and find the update
     * download update and restart
     * now should be the final version
-6. Enjoy the application
+7. Enjoy the application
 
 
 ##  Changes to be done to the production version
@@ -151,3 +173,12 @@ Application Settings --> Components --> Rendering Enginde --> Developer Tools OF
 1. And the best - server has no knowledge of unencrypted version of Your software. You crypt it on Your PC, upload encryted to the server. User download it and it's unencrypt in the virtual ExeOutput space for the execution time only.
 
 I hope it will help to use.
+
+***
+# "Customer support"
+In case of any problems please ask the Your Customer to:
+
+1. delete update file (menu see in demo)
+1. and restart the app....
+1. [sometimes also do update and restart again :-)] --> In my app is the worst scenario to recover i.e. in case of buggy update
+
